@@ -1,0 +1,394 @@
+
+<!-- ============================================ -->
+<!-- cart.html file -->
+<!-- ============================================ -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart - MEMO Car Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body { background-color: #f8f9fa; }
+    .page-title {
+      background: linear-gradient(135deg, #1c69d4 0%, #0d47a1 100%);
+      color: white;
+      padding: 40px 0;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .page-title h1 { font-size: 42px; font-weight: bold; margin: 0; }
+    .cart-container { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
+    .cart-item {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .cart-item img { width: 150px; height: 100px; object-fit: cover; border-radius: 8px; }
+    .item-details { flex: 1; }
+    .item-name { font-size: 22px; font-weight: bold; color: #333; margin-bottom: 5px; }
+    .item-category { font-size: 14px; color: #666; text-transform: uppercase; }
+    .item-price { font-size: 24px; font-weight: bold; color: #1c69d4; margin: 10px 0; }
+    .quantity-control { display: flex; align-items: center; gap: 10px; }
+    .quantity-btn {
+      width: 35px;
+      height: 35px;
+      background-color: #1c69d4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .quantity-btn:hover { background-color: #155ab5; }
+    .quantity-display { font-size: 18px; font-weight: bold; min-width: 30px; text-align: center; }
+    .remove-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .remove-btn:hover { background-color: #c82333; }
+    .cart-summary {
+      background-color: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 20px;
+    }
+    .cart-summary h3 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: 16px;
+      color: #555;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      border-top: 2px solid #e0e0e0;
+      margin-top: 15px;
+    }
+    .total-price { color: #1c69d4; }
+    .checkout-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .checkout-btn:hover { background-color: #218838; color: white; }
+    .continue-shopping-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .continue-shopping-btn:hover { background-color: #5a6268; color: white; }
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .empty-cart h3 { font-size: 28px; color: #666; margin-bottom: 20px; }
+    .empty-cart-icon { font-size: 80px; color: #ddd; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+ <div class="container-fluid" style="padding:3px; margin:1px;">
+    <nav class="navbar bg-dark navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/E1.jpg" alt="Logo" width="40">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+             <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="products.html">Products</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  Category
+              </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="BMW.html">BMW</a></li>
+              <li><a class="dropdown-item" href="AUDI.html">Audi</a></li>
+               <li><a class="dropdown-item" href="LAMBO.html">Lamborghini</a></li>
+              <li><hr class="dropdown-divider"></li>
+               <li><a class="dropdown-item" href="#">More Cars Coming...</a></li>
+            </ul>
+              </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact Us </a>
+        </li>
+      </ul>
+            <form class="d-flex position-relative" role="search">
+               <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                 <button class="btn btn-outline-success" type="submit">Search</button>
+                        <!-- Dropdown suggestions -->
+    <ul id="suggestions" class="list-group position-absolute w-100" style="top:100%; z-index:1000;"></ul>
+             </form>
+
+       </div>
+          <a class="navbar-brand" href="cart.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+
+  <div class="page-title">
+    <h1>Shopping Cart</h1>
+    <p style="margin-top: 10px; font-size: 18px;">Review your selected items</p>
+  </div>
+
+  <div class="cart-container">
+    <div class="row">
+      <div class="col-md-8">
+        <div id="cartItems"></div>
+        <div id="emptyCart" class="empty-cart" style="display: none;">
+          <div class="empty-cart-icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p style="color: #999;">Add some amazing cars!</p>
+          <a href="products.html" class="checkout-btn" style="max-width: 300px; margin: 20px auto;">Browse Products</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="cart-summary" id="cartSummary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span>$<span id="subtotal">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (10%):</span>
+            <span>$<span id="tax">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span>$<span id="shipping">1,500</span></span>
+          </div>
+          <div class="summary-total">
+            <span>Total:</span>
+            <span class="total-price">$<span id="total">0</span></span>
+          </div>
+          <a href="order_confirm.html" class="checkout-btn">Proceed to Checkout</a>
+          <a href="products.html" class="continue-shopping-btn">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid" style="padding:30px; margin-top:50px; background-color:#343a40; color:white;">
+    <div class="row text-center">
+      <div class="col-md-12">
+        <p style="margin: 0;">&copy; 2024 MEMO Car Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load cart from localStorage and display
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartItemsDiv = document.getElementById('cartItems');
+      const emptyCartDiv = document.getElementById('emptyCart');
+      const cartSummary = document.getElementById('cartSummary');
+
+      if (cart.length === 0) {
+        cartItemsDiv.style.display = 'none';
+        emptyCartDiv.style.display = 'block';
+        cartSummary.style.display = 'none';
+        return;
+      }
+
+      cartItemsDiv.innerHTML = '';
+      cart.forEach(item => {
+        const cartItemHTML = `
+          <div class="cart-item" data-id="${item.id}">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="item-details">
+              <h5 class="item-name">${item.name}</h5>
+              <p class="item-category">${item.category}</p>
+              <p class="item-price">$<span class="price">${item.price.toLocaleString()}</span></p>
+              <div class="quantity-control">
+                <button class="quantity-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                <span class="quantity-display" id="quantity-${item.id}">${item.quantity}</span>
+                <button class="quantity-btn" onclick="increaseQuantity(${item.id})">+</button>
+              </div>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+          </div>
+        `;
+        cartItemsDiv.innerHTML += cartItemHTML;
+      });
+
+      updateCartTotals();
+    }
+
+    // Update totals
+    function updateCartTotals() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+      });
+
+      const tax = subtotal * 0.10;
+      const shipping = cart.length > 0 ? 1500 : 0;
+      const total = subtotal + tax + shipping;
+
+      document.getElementById('subtotal').textContent = subtotal.toLocaleString();
+      document.getElementById('tax').textContent = tax.toLocaleString();
+      document.getElementById('shipping').textContent = shipping.toLocaleString();
+      document.getElementById('total').textContent = total.toLocaleString();
+
+      // Save totals to localStorage for checkout page
+      localStorage.setItem('cartTotals', JSON.stringify({
+        subtotal: subtotal,
+        tax: tax,
+        shipping: shipping,
+        total: total
+      }));
+    }
+
+    // Increase quantity
+    function increaseQuantity(itemId) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const item = cart.find(i => i.id === itemId);
+      if (item) {
+        item.quantity++;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        document.getElementById(`quantity-${itemId}`).textContent = item.quantity;
+        updateCartTotals();
+      }
+    }
+
+    // Decrease quantity
+    function decreaseQuantity(itemId) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const item = cart.find(i => i.id === itemId);
+      if (item && item.quantity > 1) {
+        item.quantity--;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        document.getElementById(`quantity-${itemId}`).textContent = item.quantity;
+        updateCartTotals();
+      }
+    }
+
+    // Remove item
+    function removeItem(itemId) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart = cart.filter(item => item.id !== itemId);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    // Load cart on page load
+    window.onload = function() {
+      loadCart();
+    };
+  
+  // Product list with names and target pages
+  const products = [
+    { name: "BMW 3 Series", page: "BMW.html" },
+    { name: "BMW M4 Competition", page: "BMW.html" },
+    { name: "Audi A6 Premium", page: "AUDI.html" },
+    { name: "Audi RS7 Sportback", page: "AUDI.html" },
+    { name: "Lamborghini Huracán", page: "LAMBO.html" },
+    { name: "Lamborghini Aventador", page: "LAMBO.html" }
+  ];
+
+  const input = document.getElementById("searchInput");
+  const suggestions = document.getElementById("suggestions");
+
+  // Show suggestions as user types
+  input.addEventListener("input", function() {
+    const query = this.value.toLowerCase();
+    suggestions.innerHTML = "";
+
+    if (query.length === 0) return;
+
+    const matches = products.filter(p => p.name.toLowerCase().includes(query));
+
+    matches.forEach(p => {
+      const li = document.createElement("li");
+      li.classList.add("list-group-item", "list-group-item-action");
+      li.textContent = p.name;
+      li.addEventListener("click", () => {
+        window.location.href = p.page;
+      });
+      suggestions.appendChild(li);
+    });
+  });
+
+  // Handle form submit (exact match)
+  document.querySelector("form[role='search']").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const query = input.value.trim().toLowerCase();
+    const match = products.find(p => p.name.toLowerCase() === query);
+    if (match) {
+      window.location.href = match.page;
+    } else {
+      alert("Product not found. Try BMW, Audi, or Lamborghini models!");
+    }
+  });
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

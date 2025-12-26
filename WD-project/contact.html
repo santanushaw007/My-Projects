@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us - MEMO Car Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body { background-color: #f8f9fa; }
+    .page-title {
+      background: linear-gradient(135deg, #1c69d4 0%, #0d47a1 100%);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-title h1 { font-size: 48px; font-weight: bold; margin-bottom: 15px; }
+    .page-title p { font-size: 18px; opacity: 0.9; }
+    
+    .contact-section {
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    
+    .contact-card {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .contact-info-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 25px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      transition: transform 0.3s;
+    }
+    
+    .contact-info-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #1c69d4, #0d47a1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    
+    .contact-details h4 {
+      margin: 0 0 5px 0;
+      color: #333;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    
+    .contact-details p {
+      margin: 0;
+      color: #666;
+      font-size: 16px;
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .form-control, .form-select {
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: #1c69d4;
+      box-shadow: 0 0 0 0.2rem rgba(28, 105, 212, 0.25);
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #1c69d4, #0d47a1);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(28, 105, 212, 0.3);
+    }
+    
+    
+    
+    .success-message {
+      display: none;
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .success-message.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="container-fluid" style="padding:3px; margin:1px;">
+    <nav class="navbar bg-dark navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/E1.jpg" alt="Logo" width="40">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+             <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="products.html">Products</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  Category
+              </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="BMW.html">BMW</a></li>
+              <li><a class="dropdown-item" href="AUDI.html">Audi</a></li>
+               <li><a class="dropdown-item" href="LAMBO.html">Lamborghini</a></li>
+              <li><hr class="dropdown-divider"></li>
+               <li><a class="dropdown-item" href="About.html">About Us</a></li>
+            </ul>
+              </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact Us </a>
+        </li>
+      </ul>
+            <form class="d-flex position-relative" role="search">
+               <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                 <button class="btn btn-outline-success" type="submit">Search</button>
+                        <!-- Dropdown suggestions -->
+    <ul id="suggestions" class="list-group position-absolute w-100" style="top:100%; z-index:1000;"></ul>
+             </form>
+
+       </div>
+          <a class="navbar-brand" href="cart.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you. Get in touch with our team!</p>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="contact-section">
+    <div class="row">
+      
+      <!-- Contact Information -->
+      <div class="col-lg-4">
+        <div class="contact-card">
+          <h3 style="margin-bottom: 30px; color: #333;">Get In Touch</h3>
+          
+          <div class="contact-info-box">
+            <div class="contact-icon">📍</div>
+            <div class="contact-details">
+              <h4>Address</h4>
+              <p>123 Car Street, Auto City<br>New York, NY 10001</p>
+            </div>
+          </div>
+
+          <div class="contact-info-box">
+            <div class="contact-icon">📞</div>
+            <div class="contact-details">
+              <h4>Phone</h4>
+              <p>+1 (555) 123-4567<br>Mon-Fri: 9AM - 6PM</p>
+            </div>
+          </div>
+
+          <div class="contact-info-box">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p>info@memocarshop.com<br>support@memocarshop.com</p>
+            </div>
+          </div>
+
+          <div class="contact-info-box">
+            <div class="contact-icon">⏰</div>
+            <div class="contact-details">
+              <h4>Working Hours</h4>
+              <p>Monday - Saturday: 9AM - 8PM<br>Sunday: 10AM - 6PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-8">
+        <div class="contact-card">
+          <h3 style="margin-bottom: 30px; color: #333;">Send Us a Message</h3>
+          
+          <div class="success-message" id="successMessage">
+            ✓ Thank you! Your message has been sent successfully. We'll get back to you soon.
+          </div>
+
+          <form id="contactForm" onsubmit="return submitForm(event)">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">First Name *</label>
+                <input type="text" class="form-control" id="firstName" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Last Name *</label>
+                <input type="text" class="form-control" id="lastName" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control" id="email" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="phone">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Subject *</label>
+              <select class="form-select" id="subject" required>
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="purchase">Purchase Question</option>
+                <option value="service">Service Request</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Message *</label>
+              <textarea class="form-control" id="message" rows="6" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+
+<section >
+  <!-- Footer -->
+<div class="container-fluid" style="padding:30px; margin-top:50px; background-color:#343a40; color:white;">
+    <div class="row text-center">
+      <div class="col-md-12">
+        <p style="margin: 0;">&copy; 2024 MEMO Car Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <script>
+    function submitForm(event) {
+      event.preventDefault();
+      
+      // Show success message
+      document.getElementById('successMessage').classList.add('show');
+      
+      // Reset form
+      document.getElementById('contactForm').reset();
+      
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        document.getElementById('successMessage').classList.remove('show');
+      }, 5000);
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      return false;
+    }
+
+    // Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    window.onload = function() {
+      updateCartCount();
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

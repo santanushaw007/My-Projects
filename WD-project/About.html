@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us - MEMO Car Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body { background-color: #f8f9fa; }
+    .page-title {
+      background: linear-gradient(135deg, #1c69d4 0%, #0d47a1 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    .page-title h1 { font-size: 52px; font-weight: bold; margin-bottom: 15px; }
+    .page-title p { font-size: 20px; opacity: 0.95; }
+    
+    .about-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .content-card {
+      background: white;
+      border-radius: 15px;
+      padding: 50px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+    
+    .content-card h2 {
+      color: #1c69d4;
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+    
+    .content-card p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    
+    .stats-box {
+      background: linear-gradient(135deg, #1c69d4, #0d47a1);
+      color: white;
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    
+    .stats-box:hover {
+      transform: translateY(-10px);
+    }
+    
+    .stats-number {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .stats-label {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    
+    .team-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      height: 100%;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .team-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1c69d4, #0d47a1);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: white;
+    }
+    
+    .team-name {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    
+    .team-role {
+      font-size: 16px;
+      color: #1c69d4;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .team-bio {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    .values-box {
+      background: #f8f9fa;
+      border-left: 5px solid #1c69d4;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .values-box h4 {
+      color: #1c69d4;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    
+    .values-box p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.7;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="container-fluid" style="padding:3px; margin:1px;">
+    <nav class="navbar bg-dark navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/E1.jpg" alt="Logo" width="40">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+             <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="products.html">Products</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  Category
+              </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="BMW.html">BMW</a></li>
+              <li><a class="dropdown-item" href="AUDI.html">Audi</a></li>
+               <li><a class="dropdown-item" href="LAMBO.html">Lamborghini</a></li>
+              <li><hr class="dropdown-divider"></li>
+               <li><a class="dropdown-item" href="About.html">About Us</a></li>
+            </ul>
+              </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact Us </a>
+        </li>
+      </ul>
+            <form class="d-flex position-relative" role="search">
+               <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                 <button class="btn btn-outline-success" type="submit">Search</button>
+                        <!-- Dropdown suggestions -->
+    <ul id="suggestions" class="list-group position-absolute w-100" style="top:100%; z-index:1000;"></ul>
+             </form>
+
+       </div>
+          <a class="navbar-brand" href="cart.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Title -->
+  <div class="page-title">
+    <h1>About MEMO Car Shop</h1>
+    <p>Your trusted partner in luxury automotive excellence</p>
+  </div>
+
+  <!-- About Section -->
+  <div class="about-section">
+    
+    <!-- Our Story -->
+    <div class="content-card">
+      <h2>Our Story</h2>
+      <p>
+        Founded in 2010, MEMO Car Shop has been at the forefront of luxury automotive retail for over a decade. 
+        What started as a small dealership with a passion for premium vehicles has grown into one of the most 
+        trusted names in the luxury car industry.
+      </p>
+      <p>
+        We specialize in offering an exclusive collection of BMW, Audi, and Lamborghini vehicles, carefully 
+        curated to meet the discerning tastes of our clientele. Our commitment to excellence, transparency, 
+        and customer satisfaction has made us the preferred choice for automotive enthusiasts and luxury car 
+        buyers worldwide.
+      </p>
+      <p>
+        At MEMO Car Shop, we don't just sell cars—we deliver dreams. Every vehicle in our showroom represents 
+        the pinnacle of engineering, design, and performance. Our team of expert consultants works tirelessly 
+        to ensure that each customer finds the perfect vehicle that matches their lifestyle and aspirations.
+      </p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-5">
+      <div class="col-md-3 mb-4">
+        <div class="stats-box">
+          <div class="stats-number">5000+</div>
+          <div class="stats-label">Happy Customers</div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="stats-box">
+          <div class="stats-number">500+</div>
+          <div class="stats-label">Premium Cars Sold</div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="stats-box">
+          <div class="stats-number">14+</div>
+          <div class="stats-label">Years Experience</div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="stats-box">
+          <div class="stats-number">98%</div>
+          <div class="stats-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="content-card">
+      <h2>Our Mission & Vision</h2>
+      
+      <div class="values-box">
+        <h4>🎯 Our Mission</h4>
+        <p>
+          To provide an unparalleled luxury car buying experience by offering the finest selection of 
+          premium vehicles, coupled with exceptional customer service, transparency, and expertise. We 
+          strive to make the dream of owning a luxury car accessible and enjoyable for every customer.
+        </p>
+      </div>
+
+      <div class="values-box">
+        <h4>🚀 Our Vision</h4>
+        <p>
+          To be the world's most trusted and innovative luxury automotive retailer, setting new standards 
+          in customer experience, digital innovation, and sustainable luxury mobility. We envision a future 
+          where premium automotive excellence meets environmental responsibility.
+        </p>
+      </div>
+
+      <div class="values-box">
+        <h4>💎 Our Values</h4>
+        <p>
+          <strong>Excellence:</strong> We pursue perfection in every aspect of our business.<br>
+          <strong>Integrity:</strong> We operate with transparency and honesty.<br>
+          <strong>Innovation:</strong> We embrace technology to enhance customer experience.<br>
+          <strong>Passion:</strong> We love what we do and it shows in our service.
+        </p>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="content-card">
+      <h2 style="text-align: center; margin-bottom: 50px;">Meet Our Team</h2>
+      
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="team-card">
+            <div class="team-photo">👨‍💼</div>
+            <div class="team-name">John Smith</div>
+            <div class="team-role">CEO & Founder</div>
+            <p class="team-bio">
+              With over 20 years in the luxury automotive industry, John founded MEMO Car Shop 
+              with a vision to revolutionize premium car retail.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="team-card">
+            <div class="team-photo">👩‍💼</div>
+            <div class="team-name">Sarah Johnson</div>
+            <div class="team-role">Sales Director</div>
+            <p class="team-bio">
+              Sarah leads our sales team with expertise in luxury vehicle consulting and 
+              customer relationship management spanning 15 years.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="team-card">
+            <div class="team-photo">👨‍🔧</div>
+            <div class="team-name">Michael Chen</div>
+            <div class="team-role">Service Manager</div>
+            <p class="team-bio">
+              Michael ensures every vehicle meets our exacting standards with his 18 years 
+              of experience in premium automotive engineering.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="content-card">
+      <h2>Why Choose MEMO Car Shop?</h2>
+      
+      <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+          <h5 style="color: #1c69d4;">✓ Exclusive Collection</h5>
+          <p style="color: #666;">Curated selection of the world's finest luxury vehicles</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5 style="color: #1c69d4;">✓ Expert Consultation</h5>
+          <p style="color: #666;">Personalized guidance from automotive specialists</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5 style="color: #1c69d4;">✓ Transparent Pricing</h5>
+          <p style="color: #666;">No hidden fees, honest and competitive pricing</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5 style="color: #1c69d4;">✓ Premium Service</h5>
+          <p style="color: #666;">Comprehensive after-sales support and maintenance</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5 style="color: #1c69d4;">✓ Financing Options</h5>
+          <p style="color: #666;">Flexible payment plans tailored to your needs</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h5 style="color: #1c69d4;">✓ Warranty Coverage</h5>
+          <p style="color: #666;">Extended warranty options for peace of mind</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="container-fluid" style="padding:30px; margin-top:50px; background-color:#343a40; color:white;">
+    <div class="row text-center">
+      <div class="col-md-12">
+        <p style="margin: 0;">&copy; 2024 MEMO Car Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    window.onload = function() {
+      updateCartCount();
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,675 @@
+
+<!-- ============================================ -->
+<!--  order_confirm.html file -->
+<!-- ============================================ -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - MEMO Car Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body { background-color: #f8f9fa; }
+    .page-title {
+      background: linear-gradient(135deg, #1c69d4 0%, #0d47a1 100%);
+      color: white;
+      padding: 40px 0;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .page-title h1 { font-size: 42px; font-weight: bold; margin: 0; }
+    .checkout-container { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
+    .form-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .form-card h3 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #1c69d4;
+    }
+    .form-label { font-weight: 600; color: #555; margin-bottom: 8px; }
+    .form-control {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ced4da;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .form-control:focus {
+      border-color: #1c69d4;
+      box-shadow: 0 0 0 0.2rem rgba(28, 105, 212, 0.25);
+    }
+    .phone-input-group { display: flex; gap: 10px; }
+    .country-code { width: 120px; }
+    .phone-number { flex: 1; }
+    .payment-option {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .payment-option:hover {
+      border-color: #1c69d4;
+      background-color: #f8f9fa;
+    }
+    .payment-option.selected {
+      border-color: #1c69d4;
+      background-color: #e3f2fd;
+    }
+    .payment-option input[type="radio"] { width: 20px; height: 20px; cursor: pointer; }
+    .payment-icon { font-size: 30px; }
+    .payment-details h5 {
+      margin: 0 0 5px 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+    .payment-details p { margin: 0; font-size: 14px; color: #666; }
+    .order-summary {
+      background-color: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 20px;
+    }
+    .order-summary h3 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: 16px;
+      color: #555;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      border-top: 2px solid #e0e0e0;
+      margin-top: 15px;
+    }
+    .total-price { color: #1c69d4; }
+    .confirm-order-btn {
+      width: 100%;
+      padding: 18px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 25px;
+    }
+    .confirm-order-btn:hover { background-color: #218838; }
+    .confirm-order-btn:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+    .success-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .success-modal.show { display: flex; }
+    .modal-content {
+      background-color: white;
+      border-radius: 15px;
+      padding: 50px 40px;
+      max-width: 600px;
+      text-align: center;
+      animation: scaleIn 0.5s ease-out;
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      background-color: #28a745;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+    }
+    .success-icon svg { width: 60px; height: 60px; fill: white; }
+    .modal-content h2 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+    .modal-content p { font-size: 18px; color: #666; margin-bottom: 10px; }
+    .order-number-display {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1c69d4;
+      margin: 20px 0;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .modal-btn {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .modal-btn-primary { background-color: #1c69d4; color: white; }
+    .modal-btn-primary:hover { background-color: #155ab5; color: white; }
+    .popup-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #28a745;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 3000;
+      animation: slideInRight 0.5s ease-out;
+      max-width: 400px;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .popup-notification.show { display: block; }
+    .popup-notification h5 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .popup-notification p { margin: 0; font-size: 14px; }
+    .close-popup {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .required { color: #dc3545; font-weight: bold; }
+    
+    @media (max-width: 768px) {
+      .page-title h1 { font-size: 32px; }
+      .phone-input-group { flex-direction: column; }
+      .country-code { width: 100%; }
+      .modal-content { margin: 20px; padding: 40px 20px; }
+      .modal-buttons { flex-direction: column; }
+      .popup-notification { right: 10px; left: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+  <div class="container-fluid" style="padding:3px; margin:1px;">
+    <nav class="navbar bg-dark navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/E1.jpg" alt="Logo" width="40">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+             <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="products.html">Products</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  Category
+              </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="BMW.html">BMW</a></li>
+              <li><a class="dropdown-item" href="AUDI.html">Audi</a></li>
+               <li><a class="dropdown-item" href="LAMBO.html">Lamborghini</a></li>
+              <li><hr class="dropdown-divider"></li>
+               <li><a class="dropdown-item" href="About.html">About Us</a></li>
+            </ul>
+              </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact Us </a>
+        </li>
+      </ul>
+            <form class="d-flex position-relative" role="search">
+               <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                 <button class="btn btn-outline-success" type="submit">Search</button>
+                        <!-- Dropdown suggestions -->
+    <ul id="suggestions" class="list-group position-absolute w-100" style="top:100%; z-index:1000;"></ul>
+             </form>
+
+       </div>
+          <a class="navbar-brand" href="cart.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h1>Checkout</h1>
+    <p style="margin-top: 10px; font-size: 18px;">Complete your order details</p>
+  </div>
+
+  <!-- Pop-up Notification -->
+  <div class="popup-notification" id="popupNotification">
+    <button class="close-popup" onclick="closePopup()">×</button>
+    <h5 id="popupTitle">Success!</h5>
+    <p id="popupMessage">Your order details have been saved.</p>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="success-modal" id="successModal">
+    <div class="modal-content">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+        </svg>
+      </div>
+      <h2>Order Confirmed!</h2>
+      <p>Thank you for your purchase!</p>
+      <p class="order-number-display" id="modalOrderNumber">#ORD-2024-123456</p>
+      <p style="margin-top: 20px;">A confirmation email has been sent to:</p>
+      <p style="font-weight: bold; color: #1c69d4;" id="modalEmail">customer@example.com</p>
+      <div class="modal-buttons">
+        <a href="products.html" class="modal-btn modal-btn-primary">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="checkout-container">
+    <div class="row">
+      
+      <!-- Checkout Form Column -->
+      <div class="col-md-7">
+        
+        <!-- Personal Information -->
+        <div class="form-card">
+          <h3>📋 Personal Information</h3>
+          <form id="checkoutForm">
+            <div class="mb-3">
+              <label class="form-label">Full Name <span class="required">*</span></label>
+              <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address <span class="required">*</span></label>
+              <input type="email" class="form-control" id="email" placeholder="example@email.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone Number <span class="required">*</span></label>
+              <div class="phone-input-group">
+                <select class="form-control country-code" id="countryCode" required>
+                  <option value="+1">🇺🇸 +1 (USA)</option>
+                  <option value="+44">🇬🇧 +44 (UK)</option>
+                  <option value="+91">🇮🇳 +91 (India)</option>
+                  <option value="+86">🇨🇳 +86 (China)</option>
+                  <option value="+49">🇩🇪 +49 (Germany)</option>
+                  <option value="+33">🇫🇷 +33 (France)</option>
+                  <option value="+81">🇯🇵 +81 (Japan)</option>
+                  <option value="+82">🇰🇷 +82 (S. Korea)</option>
+                  <option value="+61">🇦🇺 +61 (Australia)</option>
+                  <option value="+55">🇧🇷 +55 (Brazil)</option>
+                </select>
+                <input type="tel" class="form-control phone-number" id="phoneNumber" placeholder="Enter phone number" required>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="form-card">
+          <h3>🏠 Shipping Address</h3>
+          <div class="mb-3">
+            <label class="form-label">Street Address <span class="required">*</span></label>
+            <input type="text" class="form-control" id="streetAddress" placeholder="House number and street name" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">City <span class="required">*</span></label>
+              <input type="text" class="form-control" id="city" placeholder="City" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">State/Province <span class="required">*</span></label>
+              <input type="text" class="form-control" id="state" placeholder="State or Province" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">ZIP/Postal Code <span class="required">*</span></label>
+              <input type="text" class="form-control" id="zipCode" placeholder="ZIP or Postal Code" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Country <span class="required">*</span></label>
+              <select class="form-control" id="country" required>
+                <option value="">Select Country</option>
+                <option value="USA">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="India">India</option>
+                <option value="China">China</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+                <option value="Japan">Japan</option>
+                <option value="Australia">Australia</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-card">
+          <h3>💳 Payment Method</h3>
+          <div class="payment-option" onclick="selectPayment('cod')">
+            <input type="radio" name="payment" id="codPayment" value="cod" checked>
+            <div class="payment-icon">💵</div>
+            <div class="payment-details">
+              <h5>Cash on Delivery</h5>
+              <p>Pay when you receive your order</p>
+            </div>
+          </div>
+          <div class="payment-option" onclick="selectPayment('online')">
+            <input type="radio" name="payment" id="onlinePayment" value="online">
+            <div class="payment-icon">💳</div>
+            <div class="payment-details">
+              <h5>Online Payment</h5>
+              <p>Pay securely with credit/debit card</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Order Summary Column -->
+      <div class="col-md-5">
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span>$<span id="subtotal">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (10%):</span>
+            <span>$<span id="tax">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span>$<span id="shipping">0</span></span>
+          </div>
+          <div class="summary-total">
+            <span>Total:</span>
+            <span class="total-price">$<span id="total">0</span></span>
+          </div>
+          <button class="confirm-order-btn" onclick="confirmOrder()">Confirm Order</button>
+          <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #666;">
+            By placing your order, you agree to our Terms & Conditions
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="container-fluid" style="padding:30px; margin-top:50px; background-color:#343a40; color:white;">
+    <div class="row text-center">
+      <div class="col-md-12">
+        <p style="margin: 0; font-size: 16px;">&copy; 2024 MEMO Car Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load cart totals from localStorage
+    function loadCartTotals() {
+      const cartTotals = JSON.parse(localStorage.getItem('cartTotals'));
+      
+      if (cartTotals) {
+        document.getElementById('subtotal').textContent = cartTotals.subtotal.toLocaleString();
+        document.getElementById('tax').textContent = cartTotals.tax.toLocaleString();
+        document.getElementById('shipping').textContent = cartTotals.shipping.toLocaleString();
+        document.getElementById('total').textContent = cartTotals.total.toLocaleString();
+      } else {
+        // If no cart data, redirect to cart page
+        alert('Your cart is empty. Please add items first.');
+        window.location.href = 'cart.html';
+      }
+    }
+
+    // Select payment method
+    function selectPayment(method) {
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      if (method === 'cod') {
+        document.querySelectorAll('.payment-option')[0].classList.add('selected');
+        document.getElementById('codPayment').checked = true;
+      } else {
+        document.querySelectorAll('.payment-option')[1].classList.add('selected');
+        document.getElementById('onlinePayment').checked = true;
+      }
+    }
+
+    // Initialize first payment option
+    document.querySelectorAll('.payment-option')[0].classList.add('selected');
+
+    // Validate form
+    function validateForm() {
+      const fields = ['fullName', 'email', 'phoneNumber', 'streetAddress', 'city', 'state', 'zipCode'];
+      
+      for (let field of fields) {
+        const value = document.getElementById(field).value.trim();
+        if (!value) {
+          alert(`Please fill in: ${field.replace(/([A-Z])/g, ' $1').trim()}`);
+          return false;
+        }
+      }
+
+      const email = document.getElementById('email').value.trim();
+      if (!isValidEmail(email)) {
+        alert('Please enter a valid email address');
+        return false;
+      }
+
+      const country = document.getElementById('country').value;
+      if (!country) {
+        alert('Please select your country');
+        return false;
+      }
+
+      return true;
+    }
+
+    // Validate email
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Generate order number
+    function generateOrderNumber() {
+      const randomNum = Math.floor(Math.random() * 900000) + 100000;
+      return '#ORD-2024-' + randomNum;
+    }
+
+    // Show popup
+    function showPopup(title, message) {
+      const popup = document.getElementById('popupNotification');
+      document.getElementById('popupTitle').textContent = title;
+      document.getElementById('popupMessage').textContent = message;
+      popup.classList.add('show');
+      setTimeout(() => closePopup(), 5000);
+    }
+
+    // Close popup
+    function closePopup() {
+      document.getElementById('popupNotification').classList.remove('show');
+    }
+
+    // Save customer details
+    function saveCustomerDetails() {
+      const cartTotals = JSON.parse(localStorage.getItem('cartTotals'));
+      
+      return {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        countryCode: document.getElementById('countryCode').value,
+        phoneNumber: document.getElementById('phoneNumber').value.trim(),
+        streetAddress: document.getElementById('streetAddress').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        state: document.getElementById('state').value.trim(),
+        zipCode: document.getElementById('zipCode').value.trim(),
+        country: document.getElementById('country').value,
+        paymentMethod: document.querySelector('input[name="payment"]:checked').value,
+        orderDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+        orderNumber: generateOrderNumber(),
+        subtotal: cartTotals.subtotal,
+        tax: cartTotals.tax,
+        shipping: cartTotals.shipping,
+        total: cartTotals.total
+      };
+    }
+
+    // Send email confirmation (simulated)
+    function sendEmailConfirmation(customerData) {
+      console.log('Order confirmation email sent to:', customerData.email);
+      console.log('Order Details:', customerData);
+      showPopup('📧 Email Sent!', 'Order confirmation sent to ' + customerData.email);
+    }
+
+    // Confirm order
+    function confirmOrder() {
+      if (!validateForm()) return;
+
+      const customerData = saveCustomerDetails();
+      const btn = event.target;
+      btn.textContent = 'Processing...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        sendEmailConfirmation(customerData);
+        
+        document.getElementById('modalOrderNumber').textContent = customerData.orderNumber;
+        document.getElementById('modalEmail').textContent = customerData.email;
+        document.getElementById('successModal').classList.add('show');
+
+        // Clear cart after successful order
+        localStorage.removeItem('cart');
+        localStorage.removeItem('cartTotals');
+
+        btn.textContent = 'Confirm Order';
+        btn.disabled = false;
+
+        console.log('Order confirmed:', customerData);
+      }, 2000);
+    }
+
+    // Load totals on page load
+    window.onload = function() {
+      loadCartTotals();
+    };
+  </script>
+  <script>
+  // Product list with names and target pages
+  const products = [
+    { name: "BMW 3 Series", page: "BMW.html" },
+    { name: "BMW M4 Competition", page: "BMW.html" },
+    { name: "Audi A6 Premium", page: "AUDI.html" },
+    { name: "Audi RS7 Sportback", page: "AUDI.html" },
+    { name: "Lamborghini Huracán", page: "LAMBO.html" },
+    { name: "Lamborghini Aventador", page: "LAMBO.html" }
+  ];
+
+  const input = document.getElementById("searchInput");
+  const suggestions = document.getElementById("suggestions");
+
+  // Show suggestions as user types
+  input.addEventListener("input", function() {
+    const query = this.value.toLowerCase();
+    suggestions.innerHTML = "";
+
+    if (query.length === 0) return;
+
+    const matches = products.filter(p => p.name.toLowerCase().includes(query));
+
+    matches.forEach(p => {
+      const li = document.createElement("li");
+      li.classList.add("list-group-item", "list-group-item-action");
+      li.textContent = p.name;
+      li.addEventListener("click", () => {
+        window.location.href = p.page;
+      });
+      suggestions.appendChild(li);
+    });
+  });
+
+  // Handle form submit (exact match)
+  document.querySelector("form[role='search']").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const query = input.value.trim().toLowerCase();
+    const match = products.find(p => p.name.toLowerCase() === query);
+    if (match) {
+      window.location.href = match.page;
+    } else {
+      alert("Product not found. Try BMW, Audi, or Lamborghini models!");
+    }
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!-- ============================================ -->
+<!--  products.html file -->
+<!-- ============================================ -->
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products - MEMO Car Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body { background-color: #f8f9fa; }
+    .page-title {
+      background: linear-gradient(135deg, #1c69d4 0%, #0d47a1 100%);
+      color: white;
+      padding: 40px 0;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .page-title h1 { font-size: 42px; font-weight: bold; margin: 0; }
+    .filter-sidebar {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .filter-sidebar h4 {
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #1c69d4;
+    }
+    .filter-section { margin-bottom: 30px; }
+    .filter-section label {
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .category-list { list-style: none; padding: 0; }
+    .category-list li { margin-bottom: 10px; }
+    .category-list a {
+      display: block;
+      padding: 10px 15px;
+      background-color: #f8f9fa;
+      color: #333;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+    .category-list a:hover {
+      background-color: #1c69d4;
+      color: white;
+      transform: translateX(5px);
+    }
+    .price-range-input { width: 100%; margin: 15px 0; }
+    .price-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #666;
+    }
+    .current-price {
+      text-align: center;
+      font-weight: bold;
+      color: #1c69d4;
+      margin-top: 10px;
+      font-size: 18px;
+    }
+    .product-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-bottom: 30px;
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .product-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .product-details { padding: 20px; }
+    .product-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .product-category {
+      font-size: 14px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .product-price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1c69d4;
+      margin: 15px 0;
+    }
+    .product-rating {
+      color: #ffa500;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .buy-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #1c69d4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .buy-btn:hover { background-color: #155ab5; }
+    
+    /* Toast Notification */
+    .toast-notification {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background-color: #28a745;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 9999;
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-notification.show { display: block; }
+    
+    @media (max-width: 768px) {
+      .page-title h1 { font-size: 32px; }
+      .filter-sidebar { margin-bottom: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toastNotification">
+    <strong>✓ Added to cart!</strong>
+  </div>
+
+  <!--navbar-->
+    <div class="container-fluid" style="padding:3px; margin:1px;">
+        <nav class="navbar bg-dark navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+           
+  <div class="container-fluid" style="word-wrap:auto;">
+    <a class="navbar-brand" href="#">
+        <img src="assests/E1.jpg" alt="Bootstrap" width="40" >
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="products.html">Products</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Category
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="BMW.html">BMW</a></li>
+            <li><a class="dropdown-item" href="AUDI.html">Audi</a></li>
+            <li><a class="dropdown-item" href="LAMBO.html">Lamborgini</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="About.html">About Us</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact Us </a>
+        </li>
+      </ul>
+      <form class="d-flex position-relative" role="search">
+  <input id="searchInput" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+  <button class="btn btn-outline-success" type="submit">Search</button>
+  <!-- Dropdown suggestions -->
+  <ul id="suggestions" class="list-group position-absolute w-100" style="top:100%; z-index:1000;"></ul>
+      </form>
+
+      <a class="navbar-brand" href="cart.html">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+          <span id="cartCount" style="background: red; border-radius: 50%; padding: 2px 6px; font-size: 12px; margin-left: -10px;">0</span>
+        </a>
+        </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    </div>
+  </div>
+     </nav>
+  </div>
+</div>
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h1>Our Premium Car Collection</h1>
+    <p style="margin-top: 10px; font-size: 18px;">Find your dream luxury car</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="row">
+      
+      <!-- Filter Sidebar -->
+      <div class="col-md-3">
+        <div class="filter-sidebar">
+          <h4>Filters</h4>
+          <div class="filter-section">
+            <label>Category</label>
+            <ul class="category-list">
+              <li><a href="#" onclick="filterByCategory('all'); return false;">All Cars</a></li>
+              <li><a href="#" onclick="filterByCategory('bmw'); return false;">BMW</a></li>
+              <li><a href="#" onclick="filterByCategory('audi'); return false;">Audi</a></li>
+              <li><a href="#" onclick="filterByCategory('lamborghini'); return false;">Lamborghini</a></li>
+            </ul>
+          </div>
+          <div class="filter-section">
+            <label>Price Range</label>
+            <input type="range" class="price-range-input" min="20000" max="500000" step="10000" value="500000" id="priceRange" oninput="updatePriceLabel()">
+            <div class="current-price">Max: $<span id="priceValue">500,000</span></div>
+            <div class="price-labels">
+              <span>$20,000</span>
+              <span>$500,000</span>
+            </div>
+          </div>
+          <button class="buy-btn" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="col-md-9">
+        <div class="row" id="productGrid">
+          
+          <!-- Product 1 -->
+          <div class="col-lg-4 col-md-6 product-item" data-category="bmw" data-price="75000">
+            <div class="product-card">
+              <img src="assests/B2.jpg" class="product-image" alt="BMW 3 Series">
+              <div class="product-details">
+                <p class="product-category">BMW</p>
+                <h5 class="product-name">BMW 3 Series</h5>
+                <p class="product-price">$75,000</p>
+                <div class="product-rating">★★★★☆</div>
+                <button class="buy-btn" onclick="addToCart('BMW 3 Series', 75000, 'assests/B2.jpg', 'BMW')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-lg-4 col-md-6 product-item" data-category="bmw" data-price="95000">
+            <div class="product-card">
+              <img src="assests/B1.jpg" class="product-image" alt="BMW M4">
+              <div class="product-details">
+                <p class="product-category">BMW</p>
+                <h5 class="product-name">BMW M4 Competition</h5>
+                <p class="product-price">$95,000</p>
+                <div class="product-rating">★★★★★</div>
+                <button class="buy-btn" onclick="addToCart('BMW M4 Competition', 95000, 'assests/B1.jpg', 'BMW')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-lg-4 col-md-6 product-item" data-category="audi" data-price="85000">
+            <div class="product-card">
+              <img src="assests/A2.jpg" class="product-image" alt="Audi A6">
+              <div class="product-details">
+                <p class="product-category">Audi</p>
+                <h5 class="product-name">Audi A6 Premium</h5>
+                <p class="product-price">$85,000</p>
+                <div class="product-rating">★★★★☆</div>
+                <button class="buy-btn" onclick="addToCart('Audi A6 Premium', 85000, 'assests/A2.jpg', 'Audi')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-lg-4 col-md-6 product-item" data-category="audi" data-price="120000">
+            <div class="product-card">
+              <img src="assests/A1.jpg" class="product-image" alt="Audi RS7">
+              <div class="product-details">
+                <p class="product-category">Audi</p>
+                <h5 class="product-name">Audi RS7 Sportback</h5>
+                <p class="product-price">$120,000</p>
+                <div class="product-rating">★★★★★</div>
+                <button class="buy-btn" onclick="addToCart('Audi RS7 Sportback', 120000, 'assests/A1.jpg', 'Audi')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="col-lg-4 col-md-6 product-item" data-category="lamborghini" data-price="350000">
+            <div class="product-card">
+              <img src="assests/L2.jpg" class="product-image" alt="Lamborghini Huracan">
+              <div class="product-details">
+                <p class="product-category">Lamborghini</p>
+                <h5 class="product-name">Lamborghini Huracán</h5>
+                <p class="product-price">$350,000</p>
+                <div class="product-rating">★★★★★</div>
+                <button class="buy-btn" onclick="addToCart('Lamborghini Huracán', 350000, 'assests/L2.jpg', 'Lamborghini')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="col-lg-4 col-md-6 product-item" data-category="lamborghini" data-price="500000">
+            <div class="product-card">
+              <img src="assests/L1.jpg" class="product-image" alt="Lamborghini Aventador">
+              <div class="product-details">
+                <p class="product-category">Lamborghini</p>
+                <h5 class="product-name">Lamborghini Aventador</h5>
+                <p class="product-price">$500,000</p>
+                <div class="product-rating">★★★★★</div>
+                <button class="buy-btn" onclick="addToCart('Lamborghini Aventador', 500000, 'assests/L1.jpg', 'Lamborghini')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="container-fluid" style="padding:30px; margin-top:50px; background-color:#343a40; color:white;">
+    <div class="row text-center">
+      <div class="col-md-12">
+        <p style="margin: 0; font-size: 16px;">&copy; 2024 MEMO Car Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update price label
+    function updatePriceLabel() {
+      const priceRange = document.getElementById('priceRange');
+      const priceValue = document.getElementById('priceValue');
+      const price = parseInt(priceRange.value);
+      priceValue.textContent = price.toLocaleString();
+      filterByPrice(price);
+    }
+
+    // Filter by price
+    function filterByPrice(maxPrice) {
+      const products = document.querySelectorAll('.product-item');
+      products.forEach(product => {
+        const productPrice = parseInt(product.getAttribute('data-price'));
+        product.style.display = productPrice <= maxPrice ? 'block' : 'none';
+      });
+    }
+
+    // Filter by category
+    function filterByCategory(category) {
+      const products = document.querySelectorAll('.product-item');
+      products.forEach(product => {
+        const productCategory = product.getAttribute('data-category');
+        if (category === 'all') {
+          product.style.display = 'block';
+        } else {
+          product.style.display = productCategory === category ? 'block' : 'none';
+        }
+      });
+    }
+
+    // Reset filters
+    function resetFilters() {
+      document.getElementById('priceRange').value = 500000;
+      document.getElementById('priceValue').textContent = '500,000';
+      const products = document.querySelectorAll('.product-item');
+      products.forEach(product => product.style.display = 'block');
+    }
+
+    // Add to cart function
+    function addToCart(name, price, image, category) {
+      // Get existing cart from localStorage
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      // Check if item already exists
+      const existingIndex = cart.findIndex(item => item.name === name);
+      
+      if (existingIndex > -1) {
+        // Item exists, increase quantity
+        cart[existingIndex].quantity += 1;
+      } else {
+        // Add new item
+        cart.push({
+          id: Date.now(),
+          name: name,
+          price: price,
+          image: image,
+          category: category,
+          quantity: 1
+        });
+      }
+      
+      // Save to localStorage
+      localStorage.setItem('cart', JSON.stringify(cart));
+      
+      // Update cart count
+      updateCartCount();
+      
+      // Show notification
+      showToast();
+    }
+
+    // Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    // Show toast notification
+    function showToast() {
+      const toast = document.getElementById('toastNotification');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    // Initialize cart count on page load
+    window.onload = function() {
+      updateCartCount();
+    };
+  
+   
+  // Product list with names and target pages
+  const products = [
+    { name: "BMW 3 Series", page: "BMW.html" },
+    { name: "BMW M4 Competition", page: "BMW.html" },
+    { name: "Audi A6 Premium", page: "AUDI.html" },
+    { name: "Audi RS7 Sportback", page: "AUDI.html" },
+    { name: "Lamborghini Huracán", page: "LAMBO.html" },
+    { name: "Lamborghini Aventador", page: "LAMBO.html" }
+  ];
+
+  const input = document.getElementById("searchInput");
+  const suggestions = document.getElementById("suggestions");
+
+  // Show suggestions as user types
+  input.addEventListener("input", function() {
+    const query = this.value.toLowerCase();
+    suggestions.innerHTML = "";
+
+    if (query.length === 0) return;
+
+    const matches = products.filter(p => p.name.toLowerCase().includes(query));
+
+    matches.forEach(p => {
+      const li = document.createElement("li");
+      li.classList.add("list-group-item", "list-group-item-action");
+      li.textContent = p.name;
+      li.addEventListener("click", () => {
+        window.location.href = p.page;
+      });
+      suggestions.appendChild(li);
+    });
+  });
+
+  // Handle form submit (exact match)
+  document.querySelector("form[role='search']").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const query = input.value.trim().toLowerCase();
+    const match = products.find(p => p.name.toLowerCase() === query);
+    if (match) {
+      window.location.href = match.page;
+    } else {
+      alert("Product not found. Try BMW, Audi, or Lamborghini models!");
+    }
+  });
+  
+  
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
